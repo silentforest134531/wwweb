@@ -28,12 +28,16 @@
       document.querySelector('input[name="query"]').value = query
       const response = await fetch(`api/search?query=${query}`)
       const reply = await response.json();
+      const list = document.createElement('ul')
       reply.forEach(search => {
+        const item = document.createElement('li');
         const link = document.createElement('a');
         link.href = search;
         link.textContent = link.href;
-        document.body.appendChild(link);
+        item.appendChild(link);
+        list.appendChild(item);
       });
+      document.body.appendChild(list);
     </script>
   </body>
 </html>
