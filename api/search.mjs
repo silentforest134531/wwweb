@@ -1,5 +1,5 @@
 import { Octokit } from "octokit"
-
+import * as cheerio from 'cheerio';
 const octokit = new Octokit({
   auth: process.env.GITHUB_TOKEN
 });
