@@ -15,3 +15,6 @@ input[type="text"], input[type="search"], button[type="submit"] {
 input[type="text"]::placeholder, input[type="search"]::placeholder {
   color: black;
 }
+.chess {
+  empty-cells: show;
+}
