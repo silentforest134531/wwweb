@@ -18,7 +18,7 @@ const translation = {
   bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
   "": ""
 };
- board = board.map(item => translation[item] ?? item);
+ board = board.map(item => translation[item] ?? "?");
 const rows = document.querySelectorAll("table.chess tbody tr");
 board.forEach((row, r) => {
   const cells = rows[r].querySelectorAll("table.chess tbody tr td")
