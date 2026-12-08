@@ -18,9 +18,6 @@ board.forEach((row, r) => {
   const cells = rows[r].querySelectorAll("table.chess tbody tr td")
   row.forEach((cell, c) => {
     cells[c].textContent = cell;
-    if (cell.startsWith("w")) {
-      cells[c].classList.add("white");
-    }
   });
 });
     
