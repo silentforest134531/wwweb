@@ -22,6 +22,7 @@ input[type="text"]::placeholder, input[type="search"]::placeholder {
 .chess td {
   width: 50px;
   height: 50px;
+  font-size: 40px;
   border: 1px solid black;
 }
 .chess tr:nth-child(odd) td:nth-child(even), .chess tr:nth-child(even) td:nth-child(odd) {
