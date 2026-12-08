@@ -13,10 +13,11 @@ board[0] = backRank.map(piece => "b" + piece)
 board[7] = backRank.map(piece => "w" + piece)
 board[1].fill("bP")
 board[6].fill("wP")
-document.querySelector("table.chess tbody tr");
+const rows = document.querySelectorAll("table.chess tbody tr");
 board.forEach((row, r) => {
+  const cells = rows[r].querySelectorAll("table.chess tbody tr td")
   row.forEach((cell, c) => {
-    console.log(`${r}, ${c}: ${cell}`)
+    cells[c].textContent = cell;
   });
 });
     
