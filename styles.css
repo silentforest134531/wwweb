@@ -24,6 +24,7 @@ input[type="text"]::placeholder, input[type="search"]::placeholder {
   height: 50px;
   font-size: 40px;
   border: 1px solid black;
+  text-align: center;
 }
 .chess tr:nth-child(odd) td:nth-child(even), .chess tr:nth-child(even) td:nth-child(odd) {
   background-color: #769656;
