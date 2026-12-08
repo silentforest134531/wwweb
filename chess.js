@@ -14,3 +14,4 @@ board[7] = backRank.map(piece => "w" + piece)
 board[1].fill("bP")
 board[6].fill("wP")
 console.log(board)
+document.querySelector(".chess");
