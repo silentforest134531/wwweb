@@ -30,6 +30,3 @@ input[type="text"]::placeholder, input[type="search"]::placeholder {
 .chess tr:nth-child(odd) td:nth-child(odd), .chess tr:nth-child(even) td:nth-child(even) {
   background-color: #EEEED2;
 }
-.white {
-  color: white;
-}
