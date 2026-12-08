@@ -11,3 +11,6 @@ let board = [
 const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"]
 board[0] = backRank
 board[7] = backRank
+board[1].fill("P")
+board[6].fill("P")
+console.log(board)
