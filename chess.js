@@ -37,6 +37,6 @@ webBoard.addEventListener("click", (event) => {
   const cell = event.target.closest("td")
   const row = cell.parentElement.rowIndex + 1
   const col = cell.cellIndex + 1
-  const piece = board[r][c]
+  const piece = board[row - 1][col - 1]
   alert(`Clicked ${piece} at ${row}, ${col}`)
 });
