@@ -50,3 +50,10 @@ webBoard.addEventListener("click", (event) => {
   selected = {row: row, column: column}
   UpdateBoard()
 });
+document.addEventListener("click", (event) => {
+  if (!webBoard.contains(event.target)) {
+    selected = null;
+    hasSelection = false;
+    UpdateBoard();
+  }
+});
