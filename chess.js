@@ -39,6 +39,7 @@ webBoard.addEventListener("click", (event) => {
   const col = cell.cellIndex + 1
   const piece = board[row - 1][col - 1]
   const columns = ["a","b","c","d","e","f","g","h"]
-  const letterCol = columns[9 - (col - 1)]
-  alert(`Clicked ${piece} at ${letterCol}${row}`)
+  const letterCol = columns[col]
+  const shownRow = 8 - row;
+  alert(`Clicked ${piece} at ${letterCol}${shownRow}`)
 });
