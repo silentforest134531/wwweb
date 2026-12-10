@@ -34,12 +34,11 @@ function UpdateBoard() {
 UpdateBoard()
 const webBoard = document.querySelector("table.chess")
 webBoard.addEventListener("click", (event) => {
-  const cell = event.target.closest("td")
-  const row = cell.parentElement.rowIndex + 1
-  const col = cell.cellIndex + 1
-  const piece = board[row - 1][col - 1]
-  const columns = ["a","b","c","d","e","f","g","h"]
-  const letterCol = columns[col]
-  const shownRow = 9 - row;
-  alert(`Clicked ${piece} at ${letterCol}${shownRow}`)
+  const cell = event.target.closest("td");
+  const row = cell.parentElement.rowIndex;
+  const shownRow = 8 - row;
+  const column = cell.cellIndex;
+  const shownColumn = 'abcdefgh'[column];
+  const piece = board[row][column];
+  alert(`Clicked ${piece} at ${shownColumn}${shownRow}`)
 });
