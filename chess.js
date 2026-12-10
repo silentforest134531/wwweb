@@ -28,11 +28,7 @@ function UpdateBoard() {
   symbolBoard.forEach((row, r) => {
     const cells = rows[r].querySelectorAll("td");
     row.forEach((cell, c) => {
-      if (selected.keys(dict).length > 2) {
-        selected = null;
-        hasSelection = false;
-        cells[c].classList.remove('selected')
-      }
+      cells[c].classList.remove('selected') 
       cells[c].textContent = cell;
     });
   });
