@@ -20,12 +20,14 @@ const translation = {
   bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
   "": ""
 };
-board = board.map(row => row.map(cell => translation[cell] ?? "?"));
+function UpdateBoard() {
+  symbolBoard = board.map(row => row.map(cell => translation[cell] ?? "?"));
 
-const rows = document.querySelectorAll("table.chess tbody tr");
-board.forEach((row, r) => {
-  const cells = rows[r].querySelectorAll("td");
-  row.forEach((cell, c) => {
-    cells[c].textContent = cell;
+  const rows = document.querySelectorAll("table.chess tbody tr");
+  symbolBoard.forEach((row, r) => {
+    const cells = rows[r].querySelectorAll("td");
+    row.forEach((cell, c) => {
+      cells[c].textContent = cell;
+    });
   });
-});
+}
