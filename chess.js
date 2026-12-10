@@ -30,6 +30,10 @@ function UpdateBoard() {
       cells[c].textContent = cell;
     });
   });
+  if selected {
+    const selectedSquare = rows[selected.row].querySelectorAll("td")[selected.column];
+    selectedSquare.classlist.add('selected');
+  }
 }
 UpdateBoard()
 const webBoard = document.querySelector("table.chess")
@@ -40,5 +44,6 @@ webBoard.addEventListener("click", (event) => {
   const column = cell.cellIndex;
   const shownColumn = 'abcdefgh'[column];
   const piece = board[row][column];
-  alert(`Clicked ${piece} at ${shownColumn}${shownRow}`)
+  selected = {row: row, column: column}
+  UpdateBoard()
 });
