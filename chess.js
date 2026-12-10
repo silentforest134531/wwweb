@@ -9,6 +9,7 @@ let board = [
   ["","","","","","","",""]
 ];
 let selected = null;
+let hasSelection = false;
 let turn = "w";
 const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"];
 board[0] = backRank.map(piece => "b" + piece);
@@ -32,6 +33,7 @@ function UpdateBoard() {
     });
   });
   if (selected) {
+    hasSelection = true;
     const selectedSquare = rows[selected.row].querySelectorAll("td")[selected.column];
     selectedSquare.classList.add('selected');
   }
