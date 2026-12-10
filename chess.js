@@ -40,5 +40,5 @@ webBoard.addEventListener("click", (event) => {
   const piece = board[row - 1][col - 1]
   const columns = ["a","b","c","d","e","f","g","h"]
   const letterCol = columns[col - 1]
-  alert(`Clicked ${piece} at ${letterCol)${row}`)
+  alert(`Clicked ${piece} at ${letterCol}${row}`)
 });
