@@ -30,9 +30,9 @@ function UpdateBoard() {
       cells[c].textContent = cell;
     });
   });
-  if selected {
+  if (selected) {
     const selectedSquare = rows[selected.row].querySelectorAll("td")[selected.column];
-    selectedSquare.classlist.add('selected');
+    selectedSquare.classList.add('selected');
   }
 }
 UpdateBoard()
