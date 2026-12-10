@@ -33,5 +33,5 @@ input[type="text"]::placeholder, input[type="search"]::placeholder {
   background-color: #EEEED2;
 }
 .chess td.selected{
-  background-color: #F6F685;
+  background-color: #F6F685 !important;
 }
