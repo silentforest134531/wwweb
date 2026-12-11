@@ -50,6 +50,8 @@ webBoard.addEventListener("click", (event) => {
     selected = {row: row, column: column};
   } else if (!destination) {
     destination = {row: row, column: column};
+    board[destination.row][destination.column] = board[selected.row][selected.column]
+    board[selected.row][selected.column] = ""
   } else {
     selection = null;
     destination = null;
