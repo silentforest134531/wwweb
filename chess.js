@@ -9,7 +9,7 @@ let board = [
   ["","","","","","","",""]
 ];
 let selected = null;
-let hasSelection = false;
+let destination = null;
 let turn = "w";
 const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"];
 board[0] = backRank.map(piece => "b" + piece);
@@ -33,7 +33,6 @@ function UpdateBoard() {
     });
   });
   if (selected) {
-    hasSelection = true;
     const selectedSquare = rows[selected.row].querySelectorAll("td")[selected.column];
     selectedSquare.classList.add('selected');
   }
@@ -47,13 +46,19 @@ webBoard.addEventListener("click", (event) => {
   const column = cell.cellIndex;
   const shownColumn = 'abcdefgh'[column];
   const piece = board[row][column];
-  selected = {row: row, column: column}
+  if (!selected) {
+    selected = {row: row, column: column};
+  } else if (!destination) {
+    destination = {row: row, column: column};
+  } else {
+    selection = null;
+    destination = null;
+  }
   UpdateBoard()
 });
 document.addEventListener("click", (event) => {
   if (!webBoard.contains(event.target)) {
     selected = null;
-    hasSelection = false;
     UpdateBoard();
   }
 });
