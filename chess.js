@@ -41,6 +41,7 @@ UpdateBoard()
 const webBoard = document.querySelector("table.chess")
 webBoard.addEventListener("click", (event) => {
   const cell = event.target.closest("td");
+  if !cell return;
   const row = cell.parentElement.rowIndex;
   const shownRow = 8 - row;
   const column = cell.cellIndex;
@@ -52,8 +53,10 @@ webBoard.addEventListener("click", (event) => {
     destination = {row: row, column: column};
     board[destination.row][destination.column] = board[selected.row][selected.column]
     board[selected.row][selected.column] = ""
+    selected = null;
+    destination = null;
   } else {
-    selection = null;
+    selected = null;
     destination = null;
   }
   UpdateBoard()
@@ -61,6 +64,7 @@ webBoard.addEventListener("click", (event) => {
 document.addEventListener("click", (event) => {
   if (!webBoard.contains(event.target)) {
     selected = null;
+    destination = null;
     UpdateBoard();
   }
 });
