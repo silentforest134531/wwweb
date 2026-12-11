@@ -47,12 +47,12 @@ webBoard.addEventListener("click", (event) => {
   const column = cell.cellIndex;
   const shownColumn = 'abcdefgh'[column];
   const piece = board[row][column];
-  if (!piece || piece[0] !=== turn) return;
   if (!selected) {
+    if (!piece || piece[0] !== turn) return;
     selected = {row: row, column: column};
   } else if (!destination) {
     destination = {row: row, column: column};
-    if (board[destination.row][destination.column][0] !=== turn) {
+    if (board[destination.row][destination.column][0] !== turn) {
       board[destination.row][destination.column] = board[selected.row][selected.column]
       board[selected.row][selected.column] = ""
       selected = null;
