@@ -57,6 +57,9 @@ webBoard.addEventListener("click", (event) => {
       board[selected.row][selected.column] = ""
       selected = null;
       destination = null;
+    } else {
+      selected = destination
+      destination = null
     }
   } else {
     selected = null;
