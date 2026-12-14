@@ -22,6 +22,26 @@ const translation = {
   bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
   "": ""
 };
+function validMove(from, to) {
+  const delta = {row: to.row - from.row, column: to.column - from.column}
+  const dabs = {row: Math.abs(delta.row), column: Math.abs(delta.column)}
+  const piece = board[from.row][from.column][1]
+  if (delta.row === 0 && delta.column === 0) return false;
+  switch(piece) {
+    case "R":
+      return delta.row === 0 || delta.column === 0
+    case "B":
+      return dabs.row === dabs.column
+    case "N":
+      return dabs.row * dabs.column === 2
+    case "K":
+      return Math.max(dabs.row, dabs.column) === 1
+    case "Q":
+      return (delta.row === 0 || delta.column === 0) || (dabs.row === dabs.column) 
+    case "P":
+      return true; // incomplete
+  }
+}
 function UpdateBoard() {
   const symbolBoard = board.map(row => row.map(cell => translation[cell] ?? "?"));
   const rows = document.querySelectorAll("table.chess tbody tr");
@@ -53,11 +73,16 @@ webBoard.addEventListener("click", (event) => {
   } else if (!destination) {
     destination = {row: row, column: column};
     if (board[destination.row][destination.column][0] !== turn) {
-      board[destination.row][destination.column] = board[selected.row][selected.column]
-      board[selected.row][selected.column] = ""
-      selected = null;
-      destination = null;
-      turn = turn == "w" ? "b" : "w"
+      if (validMove(selected, destination)) {
+        board[destination.row][destination.column] = board[selected.row][selected.column]
+        board[selected.row][selected.column] = ""
+        selected = null;
+        destination = null;
+        turn = turn == "w" ? "b" : "w"
+      } else {
+        selected = null
+        destination = null
+      }
     } else {
       selected = destination
       destination = null
