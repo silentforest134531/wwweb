@@ -22,6 +22,16 @@ const translation = {
   bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟",
   "": ""
 };
+function block(delta, from, to) {
+  const step = {row: Math.sign(delta.row), column: Math.sign(delta.column)}
+  let cur = {row: from.row + step.row, column: from.column + step.column}
+  while (cur.row !== to.row || cur.column !== to.column) {
+    if (board[cur.row][cur.column] != "") return false;
+    cur.row += step.row
+    cur.column += step.column
+  }
+  return true;
+}
 function validMove(from, to) {
   const delta = {row: to.row - from.row, column: to.column - from.column}
   const dabs = {row: Math.abs(delta.row), column: Math.abs(delta.column)}
@@ -29,15 +39,15 @@ function validMove(from, to) {
   if (delta.row === 0 && delta.column === 0) return false;
   switch(piece) {
     case "R":
-      return delta.row === 0 || delta.column === 0
+      return (delta.row === 0 || delta.column === 0) && block(delta, from, to)
     case "B":
-      return dabs.row === dabs.column
+      return (dabs.row === dabs.column) && block(delta, from, to)
     case "N":
       return dabs.row * dabs.column === 2
     case "K":
       return Math.max(dabs.row, dabs.column) === 1
     case "Q":
-      return (delta.row === 0 || delta.column === 0) || (dabs.row === dabs.column) 
+      return ((delta.row === 0 || delta.column === 0) || (dabs.row === dabs.column)) && block(delta, from, to)
     case "P":
       return true; // incomplete
   }
