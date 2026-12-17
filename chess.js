@@ -49,7 +49,7 @@ function validMove(from, to) {
     case "Q":
       return ((delta.row === 0 || delta.column === 0) || (dabs.row === dabs.column)) && block(delta, from, to)
     case "P": {
-      const direction = turn === "w" ? 1 : -1
+      const direction = turn === "w" ? -1 : 1
       return (delta.column === 0 && (delta.row === direction || (delta.row === 2 * direction && from.row === (direction === -1 ? 6 : 1))))
   }
 }
