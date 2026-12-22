@@ -11,6 +11,7 @@ let board = [
 let selected = null;
 let destination = null;
 let turn = "w";
+let skipped = null:
 const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"];
 board[0] = backRank.map(piece => "b" + piece);
 board[7] = backRank.map(piece => "w" + piece);
@@ -50,9 +51,12 @@ function validMove(from, to) {
       return ((delta.row === 0 || delta.column === 0) || (dabs.row === dabs.column)) && block(delta, from, to)
     case "P": {
       const direction = turn === "w" ? -1 : 1
-      return (delta.column === 0 && board[to.row][to.column] === "" && block(delta, from, to) && (delta.row === direction || (delta.row === 2 * direction && from.row === (direction === -1 ? 6 : 1)))) || (dabs.row === dabs.column && delta.row === direction && board[to.row][to.column] !== "")
+      return (delta.column === 0 && board[to.row][to.column] === "" && block(delta, from, to) && (delta.row === direction || (delta.row === 2 * direction && from.row === (direction === -1 ? 6 : 1)))) || (dabs.row === dabs.column && delta.row === direction && (board[to.row][to.column] !== "" || (to.row === skipped.row && to.column === skipped.column))
+    }
   }
-}
+  if (piece === "P" && dabs.row === 2) {
+    skipped = {row: to.row - turn === "w" ? -1 : 1, column: to.column}
+  }
 }
 function UpdateBoard() {
   const symbolBoard = board.map(row => row.map(cell => translation[cell] ?? "?"));
