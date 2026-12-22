@@ -11,7 +11,7 @@ let board = [
 let selected = null;
 let destination = null;
 let turn = "w";
-let skipped = null:
+let skipped = null;
 const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"];
 board[0] = backRank.map(piece => "b" + piece);
 board[7] = backRank.map(piece => "w" + piece);
@@ -51,11 +51,8 @@ function validMove(from, to) {
       return ((delta.row === 0 || delta.column === 0) || (dabs.row === dabs.column)) && block(delta, from, to)
     case "P": {
       const direction = turn === "w" ? -1 : 1
-      return (delta.column === 0 && board[to.row][to.column] === "" && block(delta, from, to) && (delta.row === direction || (delta.row === 2 * direction && from.row === (direction === -1 ? 6 : 1)))) || (dabs.row === dabs.column && delta.row === direction && (board[to.row][to.column] !== "" || (to.row === skipped.row && to.column === skipped.column))
+      return (delta.column === 0 && board[to.row][to.column] === "" && block(delta, from, to) && (delta.row === direction || (delta.row === 2 * direction && from.row === (direction === -1 ? 6 : 1)))) || (dabs.row === dabs.column && delta.row === direction && (board[to.row][to.column] !== "" || (skipped && to.row === skipped.row && to.column === skipped.column))
     }
-  }
-  if (piece === "P" && dabs.row === 2) {
-    skipped = {row: to.row - turn === "w" ? -1 : 1, column: to.column}
   }
 }
 function UpdateBoard() {
@@ -90,6 +87,14 @@ webBoard.addEventListener("click", (event) => {
     destination = {row: row, column: column};
     if (board[destination.row][destination.column][0] !== turn) {
       if (validMove(selected, destination)) {
+        if skipped {
+          if (piece === "P" && Math.abs(destination.row - selected.row) === 2) {
+            skipped = {row: (selected.row + destination.row) / 2, column: destination.column}
+          }
+          if (destination.row === skipped.row && destination.column === skipped.column) {
+            board[2 * skipped.row - selected.row][skipped.column] = ""
+          }
+        }
         board[destination.row][destination.column] = board[selected.row][selected.column]
         board[selected.row][selected.column] = ""
         selected = null;
