@@ -12,6 +12,7 @@ let selected = null;
 let destination = null;
 let turn = "w";
 let skipped = null;
+let prevskip = null;
 const backRank = ["R", "N", "B", "Q", "K", "B", "N", "R"];
 board[0] = backRank.map(piece => "b" + piece);
 board[7] = backRank.map(piece => "w" + piece);
@@ -87,7 +88,7 @@ webBoard.addEventListener("click", (event) => {
     destination = {row: row, column: column};
     if (board[destination.row][destination.column][0] !== turn) {
       if (validMove(selected, destination)) {
-        if (piece === "P" && Math.abs(destination.row - selected.row) === 2) {
+        if (piece[1] === "P" && Math.abs(destination.row - selected.row) === 2) {
           skipped = {row: (selected.row + destination.row) / 2, column: destination.column}
         }
         if (skipped) {
@@ -95,6 +96,8 @@ webBoard.addEventListener("click", (event) => {
             board[2 * skipped.row - selected.row][skipped.column] = ""
           }
         }
+        prevskip = skipped
+        skipped = null
         board[destination.row][destination.column] = board[selected.row][selected.column]
         board[selected.row][selected.column] = ""
         selected = null;
