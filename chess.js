@@ -87,7 +87,7 @@ webBoard.addEventListener("click", (event) => {
     destination = {row: row, column: column};
     if (board[destination.row][destination.column][0] !== turn) {
       if (validMove(selected, destination)) {
-        if skipped {
+        if (skipped) {
           if (piece === "P" && Math.abs(destination.row - selected.row) === 2) {
             skipped = {row: (selected.row + destination.row) / 2, column: destination.column}
           }
