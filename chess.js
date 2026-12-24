@@ -87,10 +87,10 @@ webBoard.addEventListener("click", (event) => {
     destination = {row: row, column: column};
     if (board[destination.row][destination.column][0] !== turn) {
       if (validMove(selected, destination)) {
+        if (piece === "P" && Math.abs(destination.row - selected.row) === 2) {
+          skipped = {row: (selected.row + destination.row) / 2, column: destination.column}
+        }
         if (skipped) {
-          if (piece === "P" && Math.abs(destination.row - selected.row) === 2) {
-            skipped = {row: (selected.row + destination.row) / 2, column: destination.column}
-          }
           if (destination.row === skipped.row && destination.column === skipped.column) {
             board[2 * skipped.row - selected.row][skipped.column] = ""
           }
