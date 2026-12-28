@@ -16,6 +16,10 @@
     </div>
     <hr>
     <h1 style="text-align: center;">404</h1> 
-    <p style="text-align: center;>This is non-existent, yet here</p>
+    <p style="text-align: center;" id="failure">This is non-existent, yet here</p>
+    <script>
+      if (location.pathname.toLowerCase().includes("admin")) {
+        document.getElementById("failure").textContent = "Haha, very funny. There's no admin here"
+      }
   </body>
 </html>
