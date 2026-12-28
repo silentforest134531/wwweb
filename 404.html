@@ -19,7 +19,13 @@
     <p style="text-align: center;" id="failure">This is non-existent, yet here</p>
     <script>
       if (location.pathname.toLowerCase().includes("admin")) {
-        document.getElementById("failure").textContent = "Haha, very funny. There's no admin here"
+        document.getElementById("failure").textContent = "Haha, very funny. There's no admin here."
+      }
+      if (location.pathname.toLowerCase().includes("404")) {
+        document.getElementById("failure").textContent = "You asked for nothing and nothing is the thing you get. Next time, ask for anything."
+      }
+      if (location.pathname.toLowerCase().includes("anything")) {
+        document.getElementById("failure").textContent = "Currently, anything is nothing."
       }
     </script>
   </body>
