@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="10; url=/">
   </head>
   <body>
     <div style="display:flex; justify-content:center;">
@@ -17,6 +18,7 @@
     <hr>
     <h1 style="text-align: center;">404</h1> 
     <p style="text-align: center;" id="failure">This is non-existent, yet here</p>
+    <a href="/">Return to home</a>
     <script>
       if (location.pathname.toLowerCase().includes("admin")) {
         document.getElementById("failure").textContent = "Haha, very funny. There's no admin here."
